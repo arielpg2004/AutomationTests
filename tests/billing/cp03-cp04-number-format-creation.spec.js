@@ -13,7 +13,7 @@ test.describe('CP03 - CP04: Formato numérico en creación de factura', () => {
     await helper.navigateToNewInvoice();
     await helper.selectChild('Andres Hernandez');
     
-    await helper.addItem({ unitPrice: '1500.50' });
+    await helper.addItem({ unitPrice: '1500.50', description = 'Matrícula' });
     
     const priceInput = page.locator('input[name*="price"], input[placeholder*="price" i]').first();
     await expect(priceInput).toHaveValue('1,500.50');
